@@ -3,13 +3,13 @@ import morgan from "morgan";
 import helmet from "helmet";
 import cors from "cors";
 import { query } from "./config/db.js";
+import { AppError } from "./errors.js";
 
 const app = express();
 
 app.use(morgan("dev"));
 app.use(helmet());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 app.get("/health", async (_req, res) => {
@@ -24,6 +24,12 @@ app.use(
     res: express.Response,
     _next: express.NextFunction,
   ) => {
+    if (err instanceof AppError) {
+      return res
+        .status(err.status)
+        .json({ error: { code: err.code, message: err.message } });
+    }
+
     console.error(err);
     res
       .status(500)
