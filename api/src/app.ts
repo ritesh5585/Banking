@@ -4,18 +4,20 @@ import helmet from "helmet";
 import cors from "cors";
 import { query } from "./config/db.js";
 import { AppError } from "./errors.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
 app.use(morgan("dev"));
 app.use(helmet());
-app.use(express.json());
 app.use(cors());
+app.use(express.json());
 
 app.get("/health", async (_req, res) => {
   await query("SELECT 1");
   res.json({ status: "ok" });
 });
+app.use("/auth", authRoutes);
 
 app.use(
   (
