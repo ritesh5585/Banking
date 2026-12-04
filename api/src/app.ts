@@ -6,25 +6,23 @@ import cookieParser from "cookie-parser";
 import { query } from "./config/db.js";
 import { AppError } from "./errors.js";
 import authRoutes from "./routes/auth.routes.js";
+import accountRoutes from "./routes/account.routes.js";
 
 const app = express();
 
+app.use(express.json());
 app.use(morgan("dev"));
 app.use(helmet());
+app.use(cookieParser());
 app.use(
   cors({
     origin: process.env.WEB_ORIGIN ?? "http://localhost:5173",
     credentials: true,
   }),
 );
-app.use(cookieParser());
-app.use(express.json());
 
-app.get("/health", async (_req, res) => {
-  await query("SELECT 1");
-  res.json({ status: "ok" });
-});
 app.use("/auth", authRoutes);
+app.use("/accounts", accountRoutes);
 
 app.use(
   (
