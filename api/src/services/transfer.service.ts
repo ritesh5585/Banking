@@ -10,7 +10,6 @@ export async function transfer(
   data: { fromAccountId: string; toAccountId: string; amount: number },
 ) {
   return await withTx(async (db) => {
-    // 1. Idempotency Claim
     const transferId = await transferRepo.claim(db, {
       userId,
       key,
@@ -30,7 +29,8 @@ export async function transfer(
 
       if (
         existing.amount !== data.amount ||
-        String(existing.from_account) !== data.fromAccountId
+        String(existing.from_account) !== data.fromAccountId ||
+        String(existing.to_account) !== data.toAccountId
       ) {
         throw new AppError(
           409,
