@@ -3,10 +3,10 @@ import morgan from "morgan";
 import helmet from "helmet";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { query } from "./config/db.js";
 import { AppError } from "./errors.js";
 import authRoutes from "./routes/auth.routes.js";
 import accountRoutes from "./routes/account.routes.js";
+import transferRoutes from "./routes/transfer.routes.js"
 
 const app = express();
 
@@ -23,6 +23,7 @@ app.use(
 
 app.use("/auth", authRoutes);
 app.use("/accounts", accountRoutes);
+app.use('/transfers', transferRoutes);
 
 app.use(
   (
