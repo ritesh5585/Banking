@@ -1,9 +1,15 @@
-import React from 'react'
+import { useApp } from "./hooks/useApp";
 
 const App = () => {
+  const { data, error } = useApp();
+  if (error) return <h1>{error}</h1>;
   return (
-    <div>App</div>
-  )
-}
+    <div>
+      {data.map((item: any) => (
+        <p key={item.id}>{item.title}</p>
+      ))}
+    </div>
+  );
+};
 
-export default App
+export default App;
